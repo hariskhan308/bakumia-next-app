@@ -1,0 +1,42 @@
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
+import Sidebar from '@/components/Sidebar';
+import './globals.css';
+
+export const metadata = {
+  title: 'Dashboard | Bakumia',
+  description:
+    'Discover a curated collection of top-quality products on the best online shopping website in Pakistan. Enjoy a seamless shopping experience with secure payments.',
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <div className="flex flex-col min-h-screen">
+          {/* Header */}
+          <header className="fixed top-0 left-0 right-0 h-16 z-50">
+            <Header />
+          </header>
+
+          {/* Sidebar */}
+          <aside className="fixed top-16 bottom-16 left-0 w-52 z-40">
+            <Sidebar />
+          </aside>
+
+          {/* Content */}
+          <main className="ml-52 pt-16 pb-16 flex-1 overflow-y-auto">
+            <div className="p-5">
+              {}
+            </div>
+          </main>
+
+          {/* Footer */}
+          <footer className="fixed bottom-0 left-0 right-0 h-16 z-50">
+            <Footer />
+          </footer>
+        </div>
+      </body>
+    </html>
+  );
+}
