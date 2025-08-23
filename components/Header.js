@@ -1,40 +1,49 @@
-import { Expand, Menu } from 'lucide-react';
-import Link from 'next/link';
+'use client';
 
-function Header() {
+import { Expand, Menu, Minimize } from 'lucide-react';
+import Link from 'next/link';
+import { useState } from 'react';
+
+function Header({ sidebarOpen, setSidebarOpen }) {
+  const [isFullScreen, setIsFullScreen] = useState(false);
+
+  const toggleFullScreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+      setIsFullScreen(true);
+    } else {
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+        setIsFullScreen(false);
+      }
+    }
+  };
   return (
     <nav className="flex items-center justify-between w-full">
-      {/* Left navbar links */}
-      <ul className="flex items-center space-x-4">
-        <li>
-          <button
-            className="text-gray-600 hover:text-gray-900 focus:outline-none"
-            aria-label="Toggle Menu"
-          >
-            <Menu className="w-5 h-5" />
-          </button>
-        </li>
-        <li className="hidden sm:block">
-          <Link
-            href="/"
-            className="text-gray-700 hover:text-blue-600 transition"
-          >
-            Home
-          </Link>
-        </li>
-      </ul>
+      {/* left side */}
+      <div className="flex items-center space-x-4">
+        <button
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+          className="cursor-pointer focus:outline-none p-1"
+          aria-label="Toggle Menu"
+        >
+          <Menu size={20} />
+        </button>
+        <Link href="/" className="hidden sm:block hover:underline transition">
+          Dashboard
+        </Link>
+      </div>
 
-      {/* Right navbar links */}
-      <ul className="flex items-center space-x-4">
-        <li>
-          <button
-            className="text-gray-600 hover:text-gray-900 focus:outline-none"
-            aria-label="Fullscreen"
-          >
-            <Expand className="w-5 h-5" />
-          </button>
-        </li>
-      </ul>
+      {/* Right side*/}
+      <div className="flex items-center space-x-4">
+        <button
+          onClick={toggleFullScreen}
+          className="cursor-pointer focus:outline-none"
+          aria-label="Fullscreen"
+        >
+          {isFullScreen ? <Minimize size={20} /> : <Expand size={20} />}
+        </button>
+      </div>
     </nav>
   );
 }

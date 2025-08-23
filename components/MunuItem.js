@@ -5,7 +5,7 @@ export function MenuItem({ title, icon: Icon, link }) {
     <li>
       <Link
         href={link}
-        className="flex items-center gap-2 rounded-md px-3 py-2 text-white hover:bg-gray-700"
+        className="flex items-center gap-2 px-3 py-2 text-white hover:bg-gray-700"
       >
         <Icon className="h-4 w-4" />
         <span>{title}</span>

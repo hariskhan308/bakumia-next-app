@@ -1,6 +1,4 @@
-import Footer from '@/components/Footer';
-import Header from '@/components/Header';
-import Sidebar from '@/components/Sidebar';
+import ClientLayout from '@/components/ClientLayout';
 import './globals.css';
 
 export const metadata = {
@@ -13,32 +11,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className="bg-[var(--background)] text-[var(--foreground)]">
-        <div className="flex min-h-screen">
-          {/* Sidebar */}
-          <aside className="fixed  top-0 left-0 h-screen w-[210px] z-40 bg-[var(--sidebar-bg)] border-r border-[var(--card-border)]">
-            <Sidebar />
-          </aside>
-
-          {/* Main wrapper (Header + Content + Footer) */}
-          <div className="flex flex-col flex-1 ml-[210px]">
-            {/* Header */}
-            <header className="h-[60px] flex items-center px-4 sticky top-0 z-30 bg-[var(--header-bg)] border-b border-[var(--card-border)] shadow-sm">
-              <Header />
-            </header>
-
-            {/* Content */}
-            <main className="flex-1 overflow-y-auto p-6 bg-[var(--content-bg)]">
-              <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl shadow p-6">
-                {children}
-              </div>
-            </main>
-
-            {/* Footer */}
-            <footer className="h-[60px] flex items-center justify-center text-sm bg-[var(--footer-bg)] border-t border-[var(--card-border)] text-gray-400">
-              <Footer />
-            </footer>
-          </div>
-        </div>
+        {/* Put Sidebar, Main, Footer in another component so we can use useState otherwise will throw error*/}
+        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   );

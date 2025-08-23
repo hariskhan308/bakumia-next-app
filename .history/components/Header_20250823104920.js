@@ -1,0 +1,33 @@
+import { Expand, Menu } from 'lucide-react';
+import Link from 'next/link';
+
+function Header() {
+  return (
+    <nav className="flex items-center justify-between w-full">
+      {/*  */}
+      <div className="flex items-center space-x-4">
+        <button
+          className="cursor-pointer focus:outline-none p-1"
+          aria-label="Toggle Menu"
+        >
+          <Menu size={20} />
+        </button>
+        <Link href="/" className="hidden sm:block  transition">
+          Home
+        </Link>
+      </div>
+
+      {/* دائیں طرف */}
+      <div className="flex items-center space-x-4">
+        <button
+          className=" cursor-pointer focus:outline-none"
+          aria-label="Fullscreen"
+        >
+          <Expand className="w-5 h-5" />
+        </button>
+      </div>
+    </nav>
+  );
+}
+
+export default Header;

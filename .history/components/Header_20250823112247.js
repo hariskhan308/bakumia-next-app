@@ -1,0 +1,36 @@
+import { Expand, Menu } from 'lucide-react';
+import Link from 'next/link';
+
+function Header() {
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+
+  return (
+    <nav className="flex items-center justify-between w-full">
+      {/* left side */}
+      <div className="flex items-center space-x-4">
+        <button
+          onClick={() => setSidebarOpen(!si)}
+          className="cursor-pointer focus:outline-none p-1"
+          aria-label="Toggle Menu"
+        >
+          <Menu size={20} />
+        </button>
+        <Link href="/" className="hidden sm:block hover:underline transition">
+          Dashboard
+        </Link>
+      </div>
+
+      {/* Right side*/}
+      <div className="flex items-center space-x-4">
+        <button
+          className="cursor-pointer focus:outline-none"
+          aria-label="Fullscreen"
+        >
+          <Expand size={20} />
+        </button>
+      </div>
+    </nav>
+  );
+}
+
+export default Header;
