@@ -17,14 +17,18 @@ import {
   ShoppingCart,
   Users,
 } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { MenuItem } from './MunuItem';
 
-export default function Sidebar() {
+export default function Sidebar({ isOpen }) {
   const [openMenu, setOpenMenu] = useState(null);
   const toggleMenu = (menu) => {
     setOpenMenu((prev) => (prev === menu ? null : menu));
   };
+
+  const path = usePathname();
+
   return (
     <aside className="h-full flex flex-col">
       {/* Brand Logo */}
@@ -39,25 +43,51 @@ export default function Sidebar() {
           height={35}
           className="rounded-full"
         />
-        <span className="text-sm font-bold text-white">Bakumia Store</span>
+        {isOpen ? (
+          <span className="text-sm font-bold text-white">Bakumia Store</span>
+        ) : (
+          ''
+        )}
       </Link>
 
       {/* Menu */}
       <nav className="mt-4 flex-1 overflow-y-auto sidebar-scroll ">
         <ul className="space-y-1 text-sm">
-          <MenuItem title="Dashboard" icon={LayoutDashboard} link="/" />
-          <MenuItem title="Sitemap" icon={Map} link="/sitemap" />
-          <MenuItem title="Users" icon={Users} link="/users" />
+          <MenuItem
+            isOpen={isOpen}
+            title="Dashboard"
+            icon={LayoutDashboard}
+            link="/"
+            pathname={path === '/'}
+          />
+          <MenuItem
+            isOpen={isOpen}
+            title="Sitemap"
+            icon={Map}
+            link="/sitemap"
+            pathname={path === '/sitemap'}
+          />
+          <MenuItem
+            pathname={path === '/users'}
+            isOpen={isOpen}
+            title="Users"
+            icon={Users}
+            link="/users"
+          />
 
           {/* Roles Management */}
           <li>
             <button
               onClick={() => toggleMenu('roles')}
-              className="flex items-center justify-between w-full cursor-pointer gap-2 px-3 py-2 text-white hover:bg-gray-700 font-bold"
+              className={`${
+                path === '/roles' || path === '/assign-roles'
+                  ? 'text-purple-500'
+                  : 'text-white'
+              } flex items-center justify-between w-full cursor-pointer gap-2 px-3 py-2  hover:bg-gray-700 font-bold`}
             >
               <div className="flex items-center gap-2">
                 <Columns className="h-4 w-4" />
-                <span>Roles Management</span>
+                {isOpen ? <span>Roles Management</span> : ''}
               </div>
 
               <ChevronDown
@@ -75,11 +105,19 @@ export default function Sidebar() {
                     : 'scale-x-0 opacity-0'
                 }`}
               >
-                <MenuItem title="Roles" icon={Circle} link="/roles" />
                 <MenuItem
+                  isOpen={isOpen}
+                  title="Roles"
+                  icon={Circle}
+                  link="/roles"
+                  pathname={path === '/roles'}
+                />
+                <MenuItem
+                  isOpen={isOpen}
                   title="Assign Roles"
                   icon={Circle}
                   link="/assign-roles"
+                  pathname={path === '/assign-roles'}
                 />
               </ul>
             )}
@@ -89,40 +127,62 @@ export default function Sidebar() {
           <li>
             <button
               onClick={() => toggleMenu('Products')}
-              className="flex items-center justify-between w-full cursor-pointer gap-2 px-3 py-2 text-white hover:bg-gray-700 font-bold"
+              className={`${
+                path === '/products' ||
+                path.endsWith('/products-category') ||
+                path.endsWith('/subcategories') ||
+                path.endsWith('/banner-slider') ||
+                path.endsWith('/product-promotions')
+                  ? 'text-purple-500'
+                  : 'text-white'
+              } flex items-center justify-between w-full cursor-pointer gap-2 px-3 py-2  hover:bg-gray-700 font-bold`}
             >
-              <div className="flex items-center gap-2">
-                <Package className="h-4 w-4" />
-                <span>Products</span>
+              <div className={`flex items-center gap-2 `}>
+                <Package className={` h-4 w-4`} />
+                {isOpen ? <span>Products</span> : ''}
               </div>
               <ChevronDown
                 className={`h-4 w-4 transform transition-transform duration-300 ${
-                  openMenu === 'Products' ? 'rotate-0' : '-rotate-90'
+                  openMenu === 'Products' ? 'rotate-0 ' : '-rotate-90 '
                 }`}
               />
             </button>
             {openMenu === 'Products' && (
               <ul className="ml-6 space-y-1">
-                <MenuItem title="Products" icon={Circle} link="/products" />
                 <MenuItem
+                  isOpen={isOpen}
+                  title="Products"
+                  icon={Circle}
+                  link="/products"
+                  pathname={path === '/products'}
+                />
+                <MenuItem
+                  isOpen={isOpen}
                   title="Products Category"
                   icon={Circle}
                   link="/products/products-category"
+                  pathname={path.endsWith('/products-category')}
                 />
                 <MenuItem
+                  isOpen={isOpen}
                   title="Sub Categories"
                   icon={Circle}
                   link="/products/subcategories"
+                  pathname={path.endsWith('/subcategories')}
                 />
                 <MenuItem
+                  isOpen={isOpen}
                   title="Banner Slider"
                   icon={Circle}
                   link="/products/banner-slider"
+                  pathname={path.endsWith('/banner-slider')}
                 />
                 <MenuItem
+                  isOpen={isOpen}
                   title="Product Promotions"
                   icon={Circle}
                   link="/products/product-promotions"
+                  pathname={path.endsWith('/product-promotions')}
                 />
               </ul>
             )}
@@ -132,12 +192,19 @@ export default function Sidebar() {
           <li>
             <button
               onClick={() => toggleMenu('Blogs')}
-              className="flex items-center justify-between cursor-pointer w-full gap-2 px-3 py-2 text-white hover:bg-gray-700 font-bold"
+              className={`${
+                path === '/blogs' ||
+                path.endsWith('/new-blog') ||
+                path.endsWith('/blog-categories')
+                  ? 'text-purple-500'
+                  : 'text-white'
+              } flex items-center justify-between w-full cursor-pointer gap-2 px-3 py-2  hover:bg-gray-700 font-bold`}
             >
               <div className="flex items-center gap-2">
                 <BookOpen className="h-4 w-4" />
-                <span>Blogs</span>
+                {isOpen ? <span>Blogs</span> : ''}
               </div>
+
               <ChevronDown
                 className={`h-4 w-4 transform transition-transform duration-300 ${
                   openMenu === 'Blogs' ? 'rotate-0' : '-rotate-90'
@@ -146,16 +213,26 @@ export default function Sidebar() {
             </button>
             {openMenu === 'Blogs' && (
               <ul className="ml-6 space-y-1">
-                <MenuItem title="All Blogs" icon={Circle} link="/blogs" />
                 <MenuItem
+                  isOpen={isOpen}
+                  title="All Blogs"
+                  icon={Circle}
+                  link="/blogs"
+                  pathname={path === '/blogs'}
+                />
+                <MenuItem
+                  isOpen={isOpen}
                   title="Add New Blog"
                   icon={Circle}
                   link="/blogs/new-blog"
+                  pathname={path.endsWith('/new-blog')}
                 />
                 <MenuItem
+                  isOpen={isOpen}
                   title="Blog Categories"
                   icon={Circle}
                   link="/blogs/blog-categories"
+                  pathname={path.endsWith('/blog-categories')}
                 />
               </ul>
             )}
@@ -165,11 +242,18 @@ export default function Sidebar() {
           <li>
             <button
               onClick={() => toggleMenu('Orders')}
-              className="flex items-center justify-between cursor-pointer hover:bg-gray-700 w-full gap-2 px-3 py-2 text-white font-bold"
+              className={`${
+                path === '/orders' ||
+                path.endsWith('/cities') ||
+                path.endsWith('/shipping-charges') ||
+                path.endsWith('/reviews')
+                  ? 'text-purple-500'
+                  : 'text-white'
+              } flex items-center justify-between w-full cursor-pointer gap-2 px-3 py-2  hover:bg-gray-700 font-bold`}
             >
               <div className="flex items-center gap-2">
                 <ShoppingCart className="h-4 w-4" />
-                <span>Orders</span>
+                {isOpen ? <span>Orders</span> : ''}
               </div>
               <ChevronDown
                 className={`h-4 w-4 transform transition-transform duration-300 ${
@@ -179,31 +263,71 @@ export default function Sidebar() {
             </button>
             {openMenu === 'Orders' && (
               <ul className="ml-6 space-y-1">
-                <MenuItem title="All Orders" icon={Circle} link="/orders" />
-                <MenuItem title="Cities" icon={Circle} link="/orders/cities" />
                 <MenuItem
+                  isOpen={isOpen}
+                  title="All Orders"
+                  icon={Circle}
+                  link="/orders"
+                  pathname={path === '/orders'}
+                />
+                <MenuItem
+                  isOpen={isOpen}
+                  title="Cities"
+                  icon={Circle}
+                  link="/orders/cities"
+                  pathname={path.endsWith('/cities')}
+                />
+                <MenuItem
+                  isOpen={isOpen}
                   title="Shipping Charges"
                   icon={Circle}
                   link="/orders/shipping-charges"
+                  pathname={path.endsWith('/shipping-charges')}
                 />
                 <MenuItem
+                  isOpen={isOpen}
                   title="Reviews"
                   icon={Circle}
                   link="/orders/reviews"
+                  pathname={path.endsWith('/reviews')}
                 />
               </ul>
             )}
           </li>
 
-          <MenuItem title="Notifications" icon={Code} link="/notifications" />
-          <MenuItem title="Promo Codes" icon={Code} link="/promo-codes" />
           <MenuItem
+            isOpen={isOpen}
+            title="Notifications"
+            icon={Code}
+            link="/notifications"
+            pathname={path === '/notifications'}
+          />
+          <MenuItem
+            isOpen={isOpen}
+            title="Promo Codes"
+            icon={Code}
+            link="/promo-codes"
+            pathname={path === '/promo-codes'}
+          />
+          <MenuItem
+            isOpen={isOpen}
             title="Referral Users"
             icon={Handshake}
             link="/referral-users"
+            pathname={path === '/referral-users'}
           />
-          <MenuItem title="Logout" icon={LogOut} link="/logout" />
-          <h5 className="my-10 text-center text-white font-bold">
+          <MenuItem
+            isOpen={isOpen}
+            title="Logout"
+            icon={LogOut}
+            link="/logout"
+            pathname={path === '/logout'}
+          />
+          <h5
+            className={`${
+              isOpen ? 'block' : 'hidden'
+            } my-10 text-center text-white font-bold`}
+          >
             Go to{' '}
             <Link
               href="https://bakumia.pk"

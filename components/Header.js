@@ -18,6 +18,7 @@ function Header({ sidebarOpen, setSidebarOpen }) {
       }
     }
   };
+
   return (
     <nav className="flex items-center justify-between w-full">
       {/* left side */}
